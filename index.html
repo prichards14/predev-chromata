@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chromata v3 — OKLCH Theme Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --surface3: #22222f;
+  --border: #2a2a3a;
+  --border2: #3a3a50;
+  --text: #e8e8f0;
+  --text2: #8888a8;
+  --text3: #55556a;
+  --accent: oklch(72% 0.18 255);
+  --radius: 12px;
+  --radius-sm: 7px;
+  --font-sans: 'Geist', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-display: 'Fraunces', serif;
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 52px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  gap: 12px;
+  z-index: 10;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 19px; font-weight: 700; letter-spacing: -0.3px;
+  color: var(--text);
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.logo-ver {
+  font-family: var(--font-mono); font-size: 9px; color: var(--text3);
+  background: var(--surface3); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 10px; letter-spacing: 0.05em;
+}
+.header-center {
+  display: flex; align-items: center; gap: 5px;
+  flex: 1; justify-content: center; flex-wrap: wrap; overflow: hidden;
+}
+.harmony-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--text2);
+  padding: 5px 11px; border-radius: 20px; cursor: pointer;
+  font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+  transition: all 0.15s; white-space: nowrap;
+}
+.harmony-btn:hover { border-color: var(--border2); color: var(--text); }
+.harmony-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface2); color: var(--text2);
+  cursor: pointer; font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  transition: all 0.15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--border2); color: var(--text); background: var(--surface3); }
+.btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
+.btn-primary:hover { opacity: 0.85; color: #fff; background: var(--accent); }
+.btn svg { width: 14px; height: 14px; }
+
+/* ── App Layout ── */
+.app { display: flex; flex: 1; overflow: hidden; }
+
+/* ── Left Panel ── */
+.panel-left {
+  width: 296px; flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.panel-section { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.panel-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text3); margin-bottom: 11px;
+}
+.picker-wrap { display: flex; flex-direction: column; gap: 10px; }
+.color-preview-row { display: flex; gap: 8px; align-items: center; }
+.color-swatch-big {
+  width: 48px; height: 48px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); flex-shrink: 0;
+}
+.color-hex-wrap { flex: 1; }
+.color-hex-label { font-size: 10px; color: var(--text3); margin-bottom: 2px; }
+.hex-input {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font-mono); font-size: 12px;
+  padding: 6px 10px; border-radius: var(--radius-sm); width: 100%;
+  outline: none; transition: border-color 0.15s;
+}
+.hex-input:focus { border-color: var(--accent); }
+.oklch-string { font-family: var(--font-mono); font-size: 9px; color: var(--text3); margin-top: 3px; }
+.oklch-sliders { display: flex; flex-direction: column; gap: 8px; }
+.slider-row { display: flex; align-items: center; gap: 8px; }
+.slider-label { font-family: var(--font-mono); font-size: 10px; color: var(--text3); width: 10px; flex-shrink: 0; }
+.slider-input {
+  flex: 1; -webkit-appearance: none; appearance: none;
+  height: 6px; border-radius: 3px; outline: none; cursor: pointer;
+}
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.5); cursor: pointer;
+}
+.slider-val { font-family: var(--font-mono); font-size: 10px; color: var(--text2); width: 34px; text-align: right; }
+
+#sliderL { background: linear-gradient(to right, #000 0%, #fff 100%); }
+#sliderC { background: linear-gradient(to right, #666 0%, oklch(72% 0.35 var(--ch, 255)) 100%); }
+#sliderH { background: linear-gradient(to right,
+  oklch(65% 0.25 0),oklch(65% 0.25 45),oklch(65% 0.25 90),oklch(65% 0.25 135),
+  oklch(65% 0.25 180),oklch(65% 0.25 225),oklch(65% 0.25 270),oklch(65% 0.25 315),oklch(65% 0.25 360)); }
+
+.add-color-btn {
+  width: 100%; padding: 8px; border-radius: var(--radius-sm);
+  border: 1px dashed var(--border2); background: transparent; color: var(--text2);
+  cursor: pointer; font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.add-color-btn:hover { border-color: var(--accent); color: var(--accent); background: oklch(72% 0.18 255 / 0.07); }
+
+/* Tabs */
+.tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 12px; background: var(--surface); flex-shrink: 0; }
+.tab {
+  padding: 10px 11px; font-size: 11px; font-weight: 500; color: var(--text3);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s;
+}
+.tab:hover { color: var(--text2); }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+
+/* Scroll pane */
+.scroll-pane { flex: 1; overflow-y: auto; padding: 12px 16px; }
+.scroll-pane::-webkit-scrollbar { width: 4px; }
+.scroll-pane::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* Favorites */
+.fav-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.fav-swatch {
+  aspect-ratio: 1; border-radius: var(--radius-sm); cursor: pointer;
+  border: 2px solid transparent; transition: all 0.15s; position: relative;
+}
+.fav-swatch:hover { transform: scale(1.12); border-color: rgba(255,255,255,0.3); }
+.fav-del {
+  display: none; position: absolute; top: -5px; right: -5px;
+  width: 14px; height: 14px; background: #e44; border-radius: 50%;
+  font-size: 8px; color: #fff; align-items: center; justify-content: center;
+  cursor: pointer; font-weight: bold;
+}
+.fav-swatch:hover .fav-del { display: flex; }
+.fav-empty { color: var(--text3); font-size: 11px; text-align: center; padding: 12px 0; grid-column: 1/-1; }
+
+/* Apply slots */
+.apply-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ── Center: Palette ── */
+.panel-center { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.palette-container { flex: 1; display: flex; overflow: hidden; position: relative; }
+
+/* CHANGE 2: No gaps — strip is flush, cards sit edge-to-edge */
+.palette-strip {
+  display: flex; flex: 1; flex-direction: row;
+  height: 100%;
+  user-select: none;
+  gap: 0;        /* no gap at all */
+}
+
+/* ─────────────────────────────────────────────────
+   COLOR CARD — v3 changes:
+   • No flex expansion on hover (fixed flex: 1)
+   • Inner glow box-shadow on hover instead
+   • z-index bump so glow overlaps neighbors
+───────────────────────────────────────────────── */
+.color-card {
+  flex: 1; min-width: 60px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  cursor: grab;
+  position: relative;
+  /* NO transition on flex — width stays fixed */
+  transition: box-shadow 0.2s ease, z-index 0s;
+  z-index: 1;
+}
+.color-card:active { cursor: grabbing; }
+
+/* CHANGE 1: Hover = inner glow, NOT width change */
+.color-card:hover {
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,0.28),
+              inset 0 0 0 7px rgba(255,255,255,0.08);
+  z-index: 3;
+}
+.color-card.dragging {
+  opacity: 0.5;
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,0.5);
+  z-index: 5;
+}
+.color-card.drag-over {
+  box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 7px rgba(100,130,255,0.15) !important;
+  z-index: 4;
+}
+
+/* Card info: show on hover */
+.color-card-info { opacity: 0; transform: translateY(5px); transition: all 0.18s; pointer-events: none; }
+.color-card:hover .color-card-info { opacity: 1; transform: none; pointer-events: auto; }
+
+/* CHANGE 5: Larger text in bottom info pills */
+.card-hex {
+  font-family: var(--font-mono);
+  font-size: 15px;   /* was 11px */
+  font-weight: 500;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.card-oklch {
+  font-family: var(--font-mono);
+  font-size: 11px;   /* was 9px */
+  opacity: 0.75;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+/* CHANGE 5: Larger pill buttons */
+.card-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+.card-action-btn {
+  padding: 5px 12px; border-radius: 20px;           /* was 4px 9px */
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(0,0,0,0.22); backdrop-filter: blur(8px);
+  color: #fff; font-size: 12px; cursor: pointer;    /* was 10px */
+  font-family: var(--font-sans); font-weight: 500; transition: all 0.15s;
+}
+.card-action-btn:hover { background: rgba(255,255,255,0.22); }
+
+/* Card top toolbar */
+.card-top {
+  position: absolute; top: 10px; right: 10px;
+  display: flex; gap: 5px; align-items: center;
+  opacity: 0; transition: opacity 0.2s;
+}
+.color-card:hover .card-top { opacity: 1; }
+.card-top-always { position: absolute; top: 10px; left: 10px; opacity: 0; transition: opacity 0.2s; }
+.color-card:hover .card-top-always { opacity: 1; }
+.card-num { font-family: var(--font-mono); font-size: 10px; }
+
+.card-icon-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.28); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #fff; font-size: 13px; line-height: 1;
+  transition: all 0.15s;
+}
+.card-icon-btn:hover { background: rgba(255,255,255,0.22); }
+.card-icon-btn.locked { border-color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.5); }
+.card-icon-btn svg { width: 12px; height: 12px; fill: #fff; }
+
+/* ─────────────────────────────────────────────────
+   CHANGE 2: Add-color button sits ON the border
+   between cards, perfectly centered, z-index above.
+   Triggered by hovering the STRIP, not the gap.
+───────────────────────────────────────────────── */
+.add-between-wrap {
+  /* zero-width absolute anchor — positioned relative to strip */
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.add-between-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.55);
+  background: rgba(20,20,30,0.7);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 18px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s, transform 0.18s, background 0.15s;
+  pointer-events: auto;
+  font-weight: 300;
+}
+/* Show add buttons when strip is hovered */
+.palette-strip:hover .add-between-btn { opacity: 1; }
+.add-between-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+/* End-cap add buttons (before first, after last) */
+.add-end-wrap {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.add-end-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  background: rgba(20,20,30,0.65);
+  backdrop-filter: blur(10px);
+  color: #fff; font-size: 18px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s, transform 0.18s, background 0.15s;
+  pointer-events: auto;
+  font-weight: 300;
+}
+.palette-strip:hover .add-end-btn { opacity: 0.7; }
+.add-end-btn:hover {
+  opacity: 1 !important;
+  background: rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+/* Bottom bar */
+.bottom-bar {
+  height: 44px; border-top: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; flex-shrink: 0; gap: 10px;
+}
+.count-badge { font-family: var(--font-mono); font-size: 11px; color: var(--text3); }
+.count-badge span { color: var(--text2); }
+.export-options { display: flex; gap: 5px; }
+.export-btn {
+  padding: 5px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text3); font-family: var(--font-mono); font-size: 10px;
+  cursor: pointer; transition: all 0.15s;
+}
+.export-btn:hover { border-color: var(--border2); color: var(--text2); }
+.kbd {
+  font-family: var(--font-mono); font-size: 10px; color: var(--text3);
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 2px 6px; border-radius: 4px;
+}
+
+/* ── Right Panel ── */
+.panel-right {
+  width: 256px; flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.scroll-list { flex: 1; overflow-y: auto; }
+.scroll-list::-webkit-scrollbar { width: 4px; }
+.scroll-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.theme-item {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; margin: 0 12px 10px; cursor: pointer; transition: border-color 0.15s;
+}
+.theme-item:hover { border-color: var(--border2); }
+.theme-swatches { display: flex; height: 32px; }
+.theme-swatch { flex: 1; }
+.theme-meta { padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; }
+.theme-name { font-size: 11px; font-weight: 500; color: var(--text2); }
+.theme-harmony { font-size: 9px; color: var(--text3); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.theme-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 14px; padding: 0 2px; transition: color 0.15s; }
+.theme-del:hover { color: #e44; }
+.no-themes { color: var(--text3); font-size: 11px; text-align: center; padding: 24px 12px 8px; line-height: 1.7; }
+.preview-area { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.preview-area::-webkit-scrollbar { width: 4px; }
+.preview-area::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.preview-card { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
+.preview-card-header { padding: 9px 11px; font-size: 11px; font-weight: 600; }
+.preview-card-body { padding: 9px 11px; display: flex; gap: 5px; flex-wrap: wrap; background: var(--surface2); }
+.preview-badge { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 20px; font-size: 10px; font-weight: 500; }
+
+/* ══════════════════════════════════════════════════
+   SHADES PANEL
+   CHANGE 3: default 16 steps, "All" first
+══════════════════════════════════════════════════ */
+.shades-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.shades-overlay.open { opacity: 1; pointer-events: auto; }
+
+.shades-panel {
+  width: 100%; max-width: 1200px;
+  background: var(--surface);
+  border-top: 1px solid var(--border2);
+  border-radius: 20px 20px 0 0;
+  transform: translateY(30px);
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+  max-height: 72vh;
+  display: flex; flex-direction: column;
+}
+.shades-overlay.open .shades-panel { transform: translateY(0); }
+
+.shades-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.shades-title {
+  font-family: var(--font-display); font-size: 17px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+}
+.shades-source-swatch {
+  width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); flex-shrink: 0;
+}
+.shades-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border2); background: var(--surface2);
+  cursor: pointer; color: var(--text2); font-size: 18px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.shades-close:hover { border-color: var(--border2); color: var(--text); background: var(--surface3); }
+
+.shades-mode-bar {
+  display: flex; gap: 6px; align-items: center;
+  padding: 12px 24px; border-bottom: 1px solid var(--border);
+  flex-shrink: 0; flex-wrap: wrap;
+}
+.shades-mode-label { font-size: 10px; color: var(--text3); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 4px; }
+.shade-mode-btn {
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text2); cursor: pointer;
+  font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+  transition: all 0.15s;
+}
+.shade-mode-btn:hover { border-color: var(--border2); color: var(--text); }
+.shade-mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.shades-steps-control { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.shades-steps-label { font-size: 10px; color: var(--text3); }
+.steps-input {
+  width: 52px; background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font-mono); font-size: 11px;
+  padding: 4px 8px; border-radius: var(--radius-sm); outline: none; text-align: center;
+}
+.steps-input:focus { border-color: var(--accent); }
+
+.shades-content { flex: 1; overflow-y: auto; padding: 20px 24px 24px; }
+.shades-content::-webkit-scrollbar { width: 4px; }
+.shades-content::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.shade-row { margin-bottom: 22px; }
+.shade-row-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text3); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.shade-row-desc { font-weight: 400; color: var(--text3); font-size: 9px; text-transform: none; letter-spacing: 0; }
+.shade-strip { display: flex; gap: 3px; align-items: stretch; }
+
+/* CHANGE 4: larger text in shade cells */
+.shade-cell {
+  flex: 1; min-width: 0;
+  border-radius: var(--radius-sm); height: 76px;
+  cursor: pointer; position: relative;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 6px 8px;
+  border: 1px solid rgba(255,255,255,0.04); overflow: hidden;
+}
+.shade-cell:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.45); z-index: 2; }
+.shade-cell.is-source { box-shadow: 0 0 0 2.5px var(--accent); }
+
+/* CHANGE 4: bigger hex and OKLCH text in shade cells */
+.shade-cell-hex {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;  /* was 8.5px */
+  opacity: 0; transition: opacity 0.15s; word-break: break-all;
+}
+.shade-cell-val {
+  font-family: var(--font-mono); font-size: 9.5px;  /* was 8px */
+  opacity: 0; transition: opacity 0.15s;
+}
+.shade-cell:hover .shade-cell-hex,
+.shade-cell:hover .shade-cell-val { opacity: 1; }
+.shade-cell:hover .shade-cell-val { opacity: 0.8; }
+
+.shade-cell-add {
+  position: absolute; top: 5px; right: 5px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff;
+  opacity: 0; transition: opacity 0.15s; cursor: pointer;
+}
+.shade-cell:hover .shade-cell-add { opacity: 1; }
+.shade-cell-add:hover { background: rgba(255,255,255,0.25) !important; }
+
+.shades-tip { font-size: 10px; color: var(--text3); margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 24px; width: 320px; max-width: 90vw;
+}
+.modal h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.modal input {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font-sans); font-size: 13px;
+  padding: 9px 12px; border-radius: var(--radius-sm); outline: none; margin-bottom: 14px;
+}
+.modal input:focus { border-color: var(--accent); }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--surface3); border: 1px solid var(--border2);
+  color: var(--text); padding: 10px 18px; border-radius: 20px;
+  font-size: 12px; font-weight: 500;
+  opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 999; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Mobile FAB ── */
+.mobile-fab {
+  display: none; position: fixed; bottom: 16px; right: 16px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent); border: none; cursor: pointer;
+  align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4); z-index: 49; font-size: 22px; color: #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) { .panel-right { display: none; } }
+@media (max-width: 768px) {
+  .panel-left {
+    width: 100%; position: fixed; bottom: 0; left: 0; right: 0; top: auto;
+    border-right: none; border-top: 1px solid var(--border);
+    z-index: 50; transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(.22,1,.36,1); max-height: 60vh;
+  }
+  .panel-left.open { transform: translateY(0); }
+  .header-center { display: none; }
+  .mobile-fab { display: flex !important; }
+  .palette-strip { flex-direction: column; }
+  .color-card { flex: none; height: 80px; flex-direction: row; align-items: center; padding: 12px 16px; }
+  .color-card-info { opacity: 1; transform: none; display: flex; align-items: center; gap: 8px; }
+  .card-oklch { display: none; }
+  .card-hex { margin-bottom: 0; }
+  .shades-panel { border-radius: 16px 16px 0 0; }
+  .shades-content { padding: 14px 14px 20px; }
+  .shade-cell { height: 60px; }
+  .kbd { display: none; }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    Chromata
+    <span class="logo-ver">v3</span>
+  </div>
+  <div class="header-center" id="harmonyBtns">
+    <button class="harmony-btn active" data-harmony="analogous">Analogous</button>
+    <button class="harmony-btn" data-harmony="complementary">Complementary</button>
+    <button class="harmony-btn" data-harmony="triadic">Triadic</button>
+    <button class="harmony-btn" data-harmony="split">Split-Comp</button>
+    <button class="harmony-btn" data-harmony="tetradic">Tetradic</button>
+    <button class="harmony-btn" data-harmony="monochromatic">Monochromatic</button>
+    <button class="harmony-btn" data-harmony="random">✦ Random</button>
+  </div>
+  <div class="header-actions">
+    <button class="btn" id="genBtn">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8z"/><path d="M8 5v6M5 8h6"/></svg>
+      Generate
+    </button>
+    <button class="btn btn-primary" id="saveBtn">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h8l2 2v8H3V3z"/><path d="M6 3v3h4V3"/><path d="M5 10h6"/></svg>
+      Save
+    </button>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- Left Panel -->
+  <aside class="panel-left" id="leftPanel">
+    <div class="tabs">
+      <div class="tab active" data-tab="picker">Picker</div>
+      <div class="tab" data-tab="favorites">Favorites</div>
+    </div>
+
+    <div id="tabPicker">
+      <div class="panel-section">
+        <div class="panel-label">OKLCH Color Picker</div>
+        <div class="picker-wrap">
+          <div class="color-preview-row">
+            <div class="color-swatch-big" id="pickerSwatch"></div>
+            <div class="color-hex-wrap">
+              <div class="color-hex-label">HEX</div>
+              <input class="hex-input" id="hexInput" type="text" value="#6E80FF" spellcheck="false">
+              <div class="oklch-string" id="oklchString">oklch(70% 0.18 255)</div>
+            </div>
+          </div>
+          <div class="oklch-sliders">
+            <div class="slider-row">
+              <span class="slider-label">L</span>
+              <input type="range" class="slider-input" id="sliderL" min="0" max="100" step="0.5" value="70">
+              <span class="slider-val" id="valL">70%</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-label">C</span>
+              <input type="range" class="slider-input" id="sliderC" min="0" max="0.4" step="0.002" value="0.18">
+              <span class="slider-val" id="valC">0.18</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-label">H</span>
+              <input type="range" class="slider-input" id="sliderH" min="0" max="360" step="1" value="255">
+              <span class="slider-val" id="valH">255°</span>
+            </div>
+          </div>
+          <button class="add-color-btn" id="addToFavBtn">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v10M1 6h10"/></svg>
+            Add to Favorites
+          </button>
+        </div>
+      </div>
+      <div class="panel-section" style="border-bottom:none;">
+        <div class="panel-label">Apply to slot</div>
+        <div class="apply-slots" id="applySlots"></div>
+      </div>
+    </div>
+
+    <div id="tabFavorites" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="panel-section">
+        <div class="panel-label">Saved Colors</div>
+        <p style="font-size:11px;color:var(--text3)">Click to load in picker. Hover to remove.</p>
+      </div>
+      <div class="scroll-pane">
+        <div class="fav-grid" id="favGrid"><div class="fav-empty">No favorites yet.</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Center -->
+  <main class="panel-center">
+    <div class="palette-container" id="paletteContainer">
+      <!-- palette-strip + add buttons injected here by JS -->
+      <div class="palette-strip" id="paletteStrip"></div>
+    </div>
+    <div class="bottom-bar">
+      <div class="count-badge" id="countBadge">5 colors · <span>Analogous</span></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="kbd">Space</span><span style="font-size:10px;color:var(--text3)">regen</span>
+        <span class="kbd">R</span><span style="font-size:10px;color:var(--text3)">random</span>
+        <div class="export-options">
+          <button class="export-btn" onclick="exportCSS()">CSS</button>
+          <button class="export-btn" onclick="exportJSON()">JSON</button>
+          <button class="export-btn" onclick="exportHex()">HEX</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Right Panel -->
+  <aside class="panel-right">
+    <div class="tabs">
+      <div class="tab active" data-tab-right="themes">Saved</div>
+      <div class="tab" data-tab-right="preview">Preview</div>
+    </div>
+    <div id="tabThemes" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="scroll-list" style="padding-top:12px;" id="savedThemesList">
+        <div class="no-themes">No themes saved yet.<br>Generate a palette and click "Save".</div>
+      </div>
+    </div>
+    <div id="tabPreview" style="display:none;flex:1;overflow:hidden;">
+      <div class="preview-area" id="previewArea"></div>
+    </div>
+  </aside>
+</div>
+
+<button class="mobile-fab" id="mobileFab">⚡</button>
+
+<!-- SHADES OVERLAY — CHANGE 3: "All" first, default 16 steps -->
+<div class="shades-overlay" id="shadesOverlay">
+  <div class="shades-panel">
+    <div class="shades-header">
+      <div class="shades-title">
+        <div class="shades-source-swatch" id="shadesSourceSwatch"></div>
+        OKLCH Shades
+        <span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);" id="shadesSourceOklch"></span>
+      </div>
+      <button class="shades-close" onclick="closeShadesPanel()">×</button>
+    </div>
+    <!-- CHANGE 3: "All Three" is now FIRST -->
+    <div class="shades-mode-bar">
+      <span class="shades-mode-label">Vary</span>
+      <button class="shade-mode-btn active" data-mode="all">All Three</button>
+      <button class="shade-mode-btn" data-mode="L">L — Lightness</button>
+      <button class="shade-mode-btn" data-mode="C">C — Chroma</button>
+      <button class="shade-mode-btn" data-mode="H">H — Hue</button>
+      <div class="shades-steps-control">
+        <span class="shades-steps-label">Steps</span>
+        <!-- CHANGE 3: default value is 16 -->
+        <input type="number" class="steps-input" id="shadesSteps" value="16" min="5" max="24" step="1">
+      </div>
+    </div>
+    <div class="shades-content" id="shadesContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="saveModal">
+  <div class="modal">
+    <h3>Save Theme</h3>
+    <input type="text" id="themeNameInput" placeholder="My awesome palette…" maxlength="40">
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmSave()">Save Theme</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════
+//  OKLCH ↔ HEX
+// ═══════════════════════════════════════════════════
+function oklchToLinear(L,c,h){
+  const hr=h*Math.PI/180, a=c*Math.cos(hr), b=c*Math.sin(hr);
+  const l_=L+0.3963377774*a+0.2158037573*b;
+  const m_=L-0.1055613458*a-0.0638541728*b;
+  const s_=L-0.0894841775*a-1.2914855480*b;
+  const lc=l_**3,mc=m_**3,sc=s_**3;
+  return [
+    +4.0767416621*lc-3.3077115913*mc+0.2309699292*sc,
+    -1.2684380046*lc+2.6097574011*mc-0.3413193965*sc,
+    -0.0041960863*lc-0.7034186147*mc+1.7076147010*sc,
+  ];
+}
+function lin2s(x){return x<=0.0031308?12.92*x:1.055*Math.pow(Math.max(0,x),1/2.4)-0.055;}
+function oklchToHex(l,c,h){
+  const L=l/100;
+  const [r,g,b]=oklchToLinear(L,c,h).map(v=>Math.round(lin2s(Math.max(0,Math.min(1,v)))*255));
+  return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+function hexToOKLCH(hex){
+  const h=hex.replace('#','');
+  const tL=c=>{const v=parseInt(c,16)/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;};
+  const r=tL(h.slice(0,2)),g=tL(h.slice(2,4)),b=tL(h.slice(4,6));
+  const l=Math.cbrt(0.4122214708*r+0.5363325363*g+0.0514459929*b);
+  const m=Math.cbrt(0.2119034982*r+0.6806995451*g+0.1073969566*b);
+  const s=Math.cbrt(0.0883024619*r+0.2817188376*g+0.6299787005*b);
+  const Lv=0.2104542553*l+0.7936177850*m-0.0040720468*s;
+  const A=1.9779984951*l-2.4285922050*m+0.4505937099*s;
+  const B=0.0259040371*l+0.7827717662*m-0.8086757660*s;
+  const C=Math.sqrt(A*A+B*B);
+  let H=Math.atan2(B,A)*180/Math.PI; if(H<0)H+=360;
+  return [Lv*100,C,H];
+}
+function getContrast(hex){
+  const h=hex.replace('#','');
+  const tL=c=>{const v=parseInt(c,16)/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;};
+  const r=tL(h.slice(0,2)),g=tL(h.slice(2,4)),b=tL(h.slice(4,6));
+  return 0.2126*r+0.7152*g+0.0722*b>0.179?'#000':'#fff';
+}
+function oklchStr(l,c,h){return `oklch(${l.toFixed(1)}% ${c.toFixed(3)} ${h.toFixed(1)})`;}
+function clampL(v){return Math.max(5,Math.min(97,v));}
+function clampC(v){return Math.max(0,Math.min(0.37,v));}
+function normH(v){return((v%360)+360)%360;}
+
+// ═══════════════════════════════════════════════════
+//  STATE  — CHANGE 3: default shadesMode='all', shadesSteps=16
+// ═══════════════════════════════════════════════════
+let _uid=0; function mkId(){return ++_uid;}
+
+const state={
+  harmony:'analogous',
+  palette:[],
+  pickerL:65, pickerC:0.2, pickerH:255,
+  favorites:JSON.parse(localStorage.getItem('chromata_favs')||'[]'),
+  savedThemes:JSON.parse(localStorage.getItem('chromata_themes3')||'[]'),
+  rightTab:'themes',
+  shadesMode:'all',   // CHANGE 3: "all" is default
+  shadesSteps:16,     // CHANGE 3: 16 steps default
+  shadesSourceIdx:null,
+  dragSrcIdx:null,
+};
+
+// ═══════════════════════════════════════════════════
+//  HARMONY
+// ═══════════════════════════════════════════════════
+function generateHarmony(harmony,l,c,h){
+  const mk=(ll,cc,hh)=>({l:clampL(ll),c:clampC(cc),h:normH(hh),locked:false,id:mkId()});
+  switch(harmony){
+    case 'analogous':      return [-2,-1,0,1,2].map(i=>mk(l+i*3.5,c+i*0.01,h+i*28));
+    case 'complementary':  return [mk(l+8,c+0.02,h-15),mk(l+4,c+0.01,h-7),mk(l,c,h),mk(l-4,c+0.02,h+173),mk(l-8,c+0.03,h+180)];
+    case 'triadic':        return [mk(l+5,c+0.01,h),mk(l,c-0.02,h+15),mk(l-5,c+0.02,h+120),mk(l+3,c-0.01,h+225),mk(l-3,c+0.01,h+240)];
+    case 'split':          return [mk(l+8,c+0.02,h),mk(l+4,c-0.01,h+15),mk(l,c,h),mk(l-4,c+0.03,h+150),mk(l-6,c+0.02,h+210)];
+    case 'tetradic':       return [mk(l+5,c+0.01,h),mk(l+3,c,h+90),mk(l-3,c+0.02,h+180),mk(l-5,c+0.01,h+270),mk(l,c-0.04,h+45)];
+    case 'monochromatic':  return [0,1,2,3,4].map(i=>mk(25+i*15,c-i*0.01,h));
+    default:               return [0,1,2,3,4].map(()=>mk(30+Math.random()*55,0.05+Math.random()*0.28,Math.random()*360));
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  RENDER PALETTE
+//  CHANGE 2: add-buttons are absolutely positioned
+//  over card boundaries, not between flex items
+// ═══════════════════════════════════════════════════
+function renderPalette(){
+  const strip=document.getElementById('paletteStrip');
+  strip.innerHTML='';
+  strip.style.position='relative';
+
+  state.palette.forEach((col,i)=>{
+    const hex=oklchToHex(col.l,col.c,col.h);
+    const fg=getContrast(hex);
+    const card=document.createElement('div');
+    card.className='color-card';
+    card.style.background=hex;
+    card.dataset.idx=i;
+    card.draggable=true;
+
+    card.innerHTML=`
+      <div class="card-top-always"><span class="card-num" style="color:${fg}66">${i+1}</span></div>
+      <div class="card-top">
+        <button class="card-icon-btn ${col.locked?'locked':''}" data-action="lock" data-idx="${i}" title="${col.locked?'Unlock':'Lock'}">
+          ${col.locked?lockSVG():unlockSVG()}
+        </button>
+        <button class="card-icon-btn" data-action="shades" data-idx="${i}" title="OKLCH Shades" style="font-size:11px;letter-spacing:-0.5px;">◈</button>
+        <button class="card-icon-btn" data-action="remove" data-idx="${i}" title="Remove" style="font-size:16px;line-height:1;">×</button>
+      </div>
+      <div class="color-card-info">
+        <div class="card-hex" style="color:${fg}">${hex.toUpperCase()}</div>
+        <div class="card-oklch" style="color:${fg}">${oklchStr(col.l,col.c,col.h)}</div>
+        <div class="card-actions">
+          <button class="card-action-btn" data-action="copy" data-idx="${i}">Copy HEX</button>
+          <button class="card-action-btn" data-action="copyoklch" data-idx="${i}">Copy OKLCH</button>
+          <button class="card-action-btn" data-action="fav" data-idx="${i}">♡ Fav</button>
+          <button class="card-action-btn" data-action="edit" data-idx="${i}">Edit</button>
+        </div>
+      </div>
+    `;
+
+    // Drag
+    card.addEventListener('dragstart',e=>{
+      state.dragSrcIdx=i; card.classList.add('dragging');
+      e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',i);
+    });
+    card.addEventListener('dragend',()=>{
+      card.classList.remove('dragging');
+      strip.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'));
+      state.dragSrcIdx=null;
+    });
+    card.addEventListener('dragover',e=>{
+      e.preventDefault(); e.dataTransfer.dropEffect='move';
+      if(state.dragSrcIdx!==null&&state.dragSrcIdx!==i){
+        strip.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'));
+        card.classList.add('drag-over');
+      }
+    });
+    card.addEventListener('dragleave',()=>card.classList.remove('drag-over'));
+    card.addEventListener('drop',e=>{
+      e.preventDefault(); card.classList.remove('drag-over');
+      const from=state.dragSrcIdx;
+      if(from===null||from===i)return;
+      const moved=state.palette.splice(from,1)[0];
+      const to=from<i?i-1:i;
+      state.palette.splice(from<i?to:to,0,moved);
+      renderPalette();
+    });
+
+    // Clicks
+    card.addEventListener('click',e=>{
+      const btn=e.target.closest('[data-action]'); if(!btn)return; e.stopPropagation();
+      const idx=+btn.dataset.idx, col=state.palette[idx];
+      if(btn.dataset.action==='lock'){col.locked=!col.locked;renderPalette();}
+      else if(btn.dataset.action==='remove'){
+        if(state.palette.length>1){state.palette.splice(idx,1);renderPalette();toast('Color removed');}
+        else toast('Need at least one color');
+      }
+      else if(btn.dataset.action==='shades'){openShadesPanel(idx);}
+      else if(btn.dataset.action==='copy'){copyText(oklchToHex(col.l,col.c,col.h).toUpperCase());toast('HEX copied!');}
+      else if(btn.dataset.action==='copyoklch'){copyText(oklchStr(col.l,col.c,col.h));toast('OKLCH copied!');}
+      else if(btn.dataset.action==='fav'){addFavorite(col.l,col.c,col.h);}
+      else if(btn.dataset.action==='edit'){loadInPicker(col.l,col.c,col.h);setActiveTab('picker');openLeftPanel();}
+    });
+
+    strip.appendChild(card);
+  });
+
+  // ── Position add-between buttons using ResizeObserver/getBoundingClientRect
+  // We do it after a microtask so cards have laid out
+  requestAnimationFrame(()=>positionAddButtons(strip));
+
+  updateCountBadge();
+  renderApplySlots();
+  renderPreview();
+}
+
+function positionAddButtons(strip){
+  // Remove old add-button wrappers
+  strip.querySelectorAll('.add-between-wrap,.add-end-wrap').forEach(el=>el.remove());
+
+  const cards=Array.from(strip.querySelectorAll('.color-card'));
+  if(!cards.length)return;
+
+  const stripRect=strip.getBoundingClientRect();
+
+  // Helper: create a positioned "+" circle at a given left% within strip
+  function makeAddBtn(insertAt, leftPx){
+    const wrap=document.createElement('div');
+    wrap.className='add-between-wrap';
+    const leftRel=leftPx-stripRect.left;
+    wrap.style.cssText=`position:absolute;top:0;bottom:0;left:${leftRel}px;width:0;z-index:10;pointer-events:none;`;
+
+    const btn=document.createElement('button');
+    btn.className='add-between-btn';
+    btn.title='Add color here';
+    btn.textContent='+';
+    btn.style.pointerEvents='auto';
+
+    btn.addEventListener('click',e=>{e.stopPropagation();addColorAt(insertAt);});
+
+    // drop target
+    wrap.addEventListener('dragover',e=>{e.preventDefault();btn.style.opacity='1';btn.style.transform='translate(-50%,-50%) scale(1.25)';});
+    wrap.addEventListener('dragleave',()=>{btn.style.opacity='';btn.style.transform='';});
+    wrap.addEventListener('drop',e=>{
+      e.preventDefault(); btn.style.opacity=''; btn.style.transform='';
+      const from=state.dragSrcIdx; if(from===null)return;
+      const moved=state.palette.splice(from,1)[0];
+      let toIdx=insertAt>from?insertAt-1:insertAt;
+      state.palette.splice(toIdx,0,moved);
+      renderPalette();
+    });
+
+    wrap.appendChild(btn);
+    strip.appendChild(wrap);
+  }
+
+  // Between each pair of adjacent cards
+  for(let i=0;i<cards.length-1;i++){
+    const r=cards[i].getBoundingClientRect();
+    const next=cards[i+1].getBoundingClientRect();
+    const midX=(r.right+next.left)/2;
+    makeAddBtn(i+1, midX);
+  }
+
+  // Left edge (before first card)
+  const firstRect=cards[0].getBoundingClientRect();
+  const wL=document.createElement('div');
+  wL.className='add-end-wrap';
+  wL.style.cssText=`position:absolute;top:0;bottom:0;left:${firstRect.left-stripRect.left+18}px;width:0;z-index:10;pointer-events:none;`;
+  const bL=document.createElement('button');
+  bL.className='add-end-btn'; bL.title='Add color at start'; bL.textContent='+'; bL.style.pointerEvents='auto';
+  bL.addEventListener('click',e=>{e.stopPropagation();addColorAt(0);});
+  wL.appendChild(bL); strip.appendChild(wL);
+
+  // Right edge (after last card)
+  const lastRect=cards[cards.length-1].getBoundingClientRect();
+  const wR=document.createElement('div');
+  wR.className='add-end-wrap';
+  wR.style.cssText=`position:absolute;top:0;bottom:0;left:${lastRect.right-stripRect.left-18}px;width:0;z-index:10;pointer-events:none;`;
+  const bR=document.createElement('button');
+  bR.className='add-end-btn'; bR.title='Add color at end'; bR.textContent='+'; bR.style.pointerEvents='auto';
+  bR.addEventListener('click',e=>{e.stopPropagation();addColorAt(state.palette.length);});
+  wR.appendChild(bR); strip.appendChild(wR);
+}
+
+// Re-position add buttons on resize
+const resizeObs=new ResizeObserver(()=>{
+  const strip=document.getElementById('paletteStrip');
+  positionAddButtons(strip);
+});
+resizeObs.observe(document.getElementById('paletteContainer')||document.body);
+
+function addColorAt(idx){
+  let newCol;
+  if(!state.palette.length){
+    newCol={l:state.pickerL,c:state.pickerC,h:state.pickerH,locked:false,id:mkId()};
+  } else {
+    const src=state.palette[Math.max(0,Math.min(state.palette.length-1,idx===0?0:idx-1))];
+    newCol={l:clampL(src.l+(Math.random()-0.5)*14),c:clampC(src.c+(Math.random()-0.5)*0.07),h:normH(src.h+(Math.random()-0.5)*45),locked:false,id:mkId()};
+  }
+  state.palette.splice(idx,0,newCol);
+  renderPalette();
+  toast('Color added');
+}
+
+function lockSVG(){return `<svg viewBox="0 0 16 16"><rect x="4" y="8" width="8" height="6" rx="1"/><path d="M5.5 8V6a2.5 2.5 0 0 1 5 0v2" stroke="white" stroke-width="1.4" fill="none"/></svg>`;}
+function unlockSVG(){return `<svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.4"><rect x="4" y="8" width="8" height="6" rx="1"/><path d="M5.5 8V6a2.5 2.5 0 0 1 5 0"/></svg>`;}
+
+function updateCountBadge(){
+  document.getElementById('countBadge').innerHTML=`${state.palette.length} colors · <span>${capitalize(state.harmony)}</span>`;
+}
+
+// ═══════════════════════════════════════════════════
+//  PICKER
+// ═══════════════════════════════════════════════════
+function updatePicker(){
+  const {pickerL:l,pickerC:c,pickerH:h}=state;
+  const hex=oklchToHex(l,c,h);
+  document.getElementById('pickerSwatch').style.background=hex;
+  document.getElementById('hexInput').value=hex.toUpperCase();
+  document.getElementById('oklchString').textContent=oklchStr(l,c,h);
+  document.getElementById('sliderL').value=l;
+  document.getElementById('sliderC').value=c;
+  document.getElementById('sliderH').value=h;
+  document.getElementById('valL').textContent=l.toFixed(0)+'%';
+  document.getElementById('valC').textContent=c.toFixed(3);
+  document.getElementById('valH').textContent=h.toFixed(0)+'°';
+  document.documentElement.style.setProperty('--ch',h);
+}
+function loadInPicker(l,c,h){state.pickerL=l;state.pickerC=c;state.pickerH=h;updatePicker();}
+
+document.getElementById('sliderL').addEventListener('input',e=>{state.pickerL=+e.target.value;updatePicker();});
+document.getElementById('sliderC').addEventListener('input',e=>{state.pickerC=+e.target.value;updatePicker();});
+document.getElementById('sliderH').addEventListener('input',e=>{state.pickerH=+e.target.value;updatePicker();});
+document.getElementById('hexInput').addEventListener('change',e=>{
+  const v=e.target.value.trim();
+  if(/^#?[0-9a-fA-F]{6}$/.test(v)) loadInPicker(...hexToOKLCH(v.startsWith('#')?v:'#'+v));
+});
+
+// ═══════════════════════════════════════════════════
+//  APPLY SLOTS
+// ═══════════════════════════════════════════════════
+function renderApplySlots(){
+  const wrap=document.getElementById('applySlots'); wrap.innerHTML='';
+  state.palette.forEach((col,i)=>{
+    const hex=oklchToHex(col.l,col.c,col.h);
+    const btn=document.createElement('button');
+    btn.style.cssText=`width:30px;height:30px;border-radius:7px;background:${hex};border:2px solid var(--border);cursor:pointer;transition:transform 0.15s;flex-shrink:0;`;
+    btn.title=`Apply to slot ${i+1}`;
+    btn.addEventListener('click',()=>{state.palette[i]={l:state.pickerL,c:state.pickerC,h:state.pickerH,locked:col.locked,id:col.id};renderPalette();toast(`Applied to slot ${i+1}`);});
+    btn.addEventListener('mouseenter',()=>btn.style.transform='scale(1.2)');
+    btn.addEventListener('mouseleave',()=>btn.style.transform='');
+    wrap.appendChild(btn);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  FAVORITES
+// ═══════════════════════════════════════════════════
+function addFavorite(l,c,h){
+  const hex=oklchToHex(l,c,h).toLowerCase();
+  if(state.favorites.some(f=>oklchToHex(f.l,f.c,f.h).toLowerCase()===hex)){toast('Already in favorites');return;}
+  state.favorites.push({l,c,h});
+  localStorage.setItem('chromata_favs',JSON.stringify(state.favorites));
+  renderFavorites(); toast('Added to favorites ♡');
+}
+function renderFavorites(){
+  const grid=document.getElementById('favGrid'); grid.innerHTML='';
+  if(!state.favorites.length){grid.innerHTML='<div class="fav-empty">No favorites yet.</div>';return;}
+  state.favorites.forEach((col,i)=>{
+    const hex=oklchToHex(col.l,col.c,col.h);
+    const sw=document.createElement('div');
+    sw.className='fav-swatch'; sw.style.background=hex; sw.title=hex;
+    sw.innerHTML=`<div class="fav-del" data-idx="${i}">×</div>`;
+    sw.addEventListener('click',e=>{
+      if(e.target.classList.contains('fav-del')){state.favorites.splice(i,1);localStorage.setItem('chromata_favs',JSON.stringify(state.favorites));renderFavorites();}
+      else{loadInPicker(col.l,col.c,col.h);setActiveTab('picker');}
+    });
+    grid.appendChild(sw);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  SAVED THEMES
+// ═══════════════════════════════════════════════════
+function renderSavedThemes(){
+  const list=document.getElementById('savedThemesList');
+  if(!state.savedThemes.length){list.innerHTML='<div class="no-themes">No themes saved yet.<br>Generate a palette and click "Save".</div>';return;}
+  list.innerHTML='';
+  state.savedThemes.forEach((theme,i)=>{
+    const item=document.createElement('div'); item.className='theme-item';
+    const sw=theme.colors.map(c=>`<div class="theme-swatch" style="background:${oklchToHex(c.l,c.c,c.h)}"></div>`).join('');
+    item.innerHTML=`<div class="theme-swatches">${sw}</div><div class="theme-meta"><div><div class="theme-name">${esc(theme.name)}</div><div class="theme-harmony">${theme.harmony} · ${theme.colors.length} colors</div></div><button class="theme-del" data-idx="${i}">×</button></div>`;
+    item.addEventListener('click',e=>{
+      if(e.target.classList.contains('theme-del')){state.savedThemes.splice(i,1);saveThemesData();renderSavedThemes();toast('Deleted');}
+      else loadTheme(theme);
+    });
+    list.appendChild(item);
+  });
+}
+function loadTheme(theme){
+  state.harmony=theme.harmony;
+  state.palette=theme.colors.map(c=>({...c,locked:false,id:mkId()}));
+  document.querySelectorAll('.harmony-btn').forEach(b=>b.classList.toggle('active',b.dataset.harmony===theme.harmony));
+  renderPalette(); toast(`Loaded "${theme.name}"`);
+}
+function saveThemesData(){localStorage.setItem('chromata_themes3',JSON.stringify(state.savedThemes));}
+
+// ═══════════════════════════════════════════════════
+//  PREVIEW
+// ═══════════════════════════════════════════════════
+function renderPreview(){
+  const area=document.getElementById('previewArea'); if(!area)return;
+  const cols=state.palette.map(col=>({...col,hex:oklchToHex(col.l,col.c,col.h)}));
+  if(!cols.length)return;
+  const c0=cols[0],c1=cols[1]||c0,c2=cols[2]||c0;
+  area.innerHTML=`
+    <div class="preview-card">
+      <div class="preview-card-header" style="background:${c0.hex};color:${getContrast(c0.hex)}">Buttons</div>
+      <div class="preview-card-body">${cols.map(c=>`<button style="background:${c.hex};color:${getContrast(c.hex)};border:none;padding:5px 10px;border-radius:6px;font-size:10px;cursor:pointer;">${c.hex.toUpperCase()}</button>`).join('')}</div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-card-header" style="background:${c1.hex};color:${getContrast(c1.hex)}">Badges</div>
+      <div class="preview-card-body">${cols.map(c=>`<span class="preview-badge" style="background:${c.hex}22;color:${c.hex};border:1px solid ${c.hex}55;">${c.hex.toUpperCase()}</span>`).join('')}</div>
+    </div>
+    <div class="preview-card" style="overflow:hidden">
+      <div style="background:${c0.hex};padding:12px 11px"><div style="font-size:12px;font-weight:600;color:${getContrast(c0.hex)}">Hero</div></div>
+      <div style="background:${c2.hex};padding:9px 11px"><div style="font-size:10px;color:${getContrast(c2.hex)}">${c2.hex.toUpperCase()}</div></div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-card-header" style="background:var(--surface2);color:var(--text2)">Gradient</div>
+      <div style="height:36px;background:linear-gradient(to right,${cols.map(c=>c.hex).join(',')})"></div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════
+//  GENERATE
+// ═══════════════════════════════════════════════════
+function generate(keepLocked=true){
+  const gen=generateHarmony(state.harmony,state.pickerL,state.pickerC,state.pickerH);
+  if(keepLocked&&state.palette.length){
+    const merged=[];
+    for(let i=0;i<Math.max(state.palette.length,gen.length);i++){
+      const ex=state.palette[i];
+      if(ex&&ex.locked)merged.push(ex);
+      else if(i<gen.length)merged.push(gen[i]);
+    }
+    state.palette=merged;
+  } else state.palette=gen;
+  renderPalette();
+}
+
+// ═══════════════════════════════════════════════════
+//  SHADES PANEL
+// ═══════════════════════════════════════════════════
+function openShadesPanel(idx){
+  state.shadesSourceIdx=idx;
+  renderShadesPanel();
+  document.getElementById('shadesOverlay').classList.add('open');
+}
+function closeShadesPanel(){document.getElementById('shadesOverlay').classList.remove('open');}
+
+document.getElementById('shadesOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeShadesPanel();});
+
+document.querySelectorAll('.shade-mode-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.shade-mode-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.shadesMode=btn.dataset.mode;
+    renderShadesPanel();
+  });
+});
+
+document.getElementById('shadesSteps').addEventListener('input',e=>{
+  let v=parseInt(e.target.value); if(isNaN(v))return;
+  v=Math.max(5,Math.min(24,v));
+  state.shadesSteps=v; renderShadesPanel();
+});
+
+function renderShadesPanel(){
+  const idx=state.shadesSourceIdx;
+  if(idx===null||!state.palette[idx])return;
+  const src=state.palette[idx];
+  const hex=oklchToHex(src.l,src.c,src.h);
+  document.getElementById('shadesSourceSwatch').style.background=hex;
+  document.getElementById('shadesSourceOklch').textContent=oklchStr(src.l,src.c,src.h);
+
+  const steps=state.shadesSteps, mode=state.shadesMode;
+  const content=document.getElementById('shadesContent'); content.innerHTML='';
+
+  if(mode==='all'){
+    renderShadeRow(content,src,steps,'L','Lightness Scale','Fixed C & H — dark → light');
+    renderShadeRow(content,src,steps,'C','Chroma Scale','Fixed L & H — gray → vivid');
+    renderShadeRow(content,src,steps,'H','Hue Scale','Fixed L & C — 0° → 360°');
+  } else {
+    const labels={L:['Lightness Scale','Varies L 5%→95% · fixed C & H'],C:['Chroma Scale','Varies C 0→0.37 · fixed L & H'],H:['Hue Scale','Rotates H 0°→360° · fixed L & C']};
+    renderShadeRow(content,src,steps,mode,labels[mode][0],labels[mode][1]);
+  }
+
+  const tip=document.createElement('div'); tip.className='shades-tip';
+  tip.innerHTML=`<span>✦</span> Click any shade to load in picker · <b>+</b> adds to palette`;
+  content.appendChild(tip);
+}
+
+function renderShadeRow(container,src,steps,axis,label,desc){
+  const row=document.createElement('div'); row.className='shade-row';
+  const lbl=document.createElement('div'); lbl.className='shade-row-label';
+  lbl.innerHTML=`${label} <span class="shade-row-desc">— ${desc}</span>`;
+  row.appendChild(lbl);
+  const strip=document.createElement('div'); strip.className='shade-strip';
+
+  for(let i=0;i<steps;i++){
+    const t=i/(steps-1);
+    let l=src.l,c=src.c,h=src.h,varVal='';
+    if(axis==='L'){l=clampL(5+t*90);varVal=`L:${l.toFixed(0)}%`;}
+    else if(axis==='C'){c=clampC(t*0.37);varVal=`C:${c.toFixed(3)}`;}
+    else if(axis==='H'){h=normH(t*360);varVal=`H:${h.toFixed(0)}°`;}
+
+    const cellHex=oklchToHex(l,c,h), fg=getContrast(cellHex);
+    const isSource=isApproxSource(src,l,c,h,axis);
+    const cell=document.createElement('div');
+    cell.className='shade-cell'+(isSource?' is-source':'');
+    cell.style.background=cellHex;
+    cell.title=`${cellHex.toUpperCase()}\n${oklchStr(l,c,h)}`;
+    cell.innerHTML=`
+      <div class="shade-cell-add" title="Add to palette" data-l="${l}" data-c="${c}" data-h="${h}">+</div>
+      <div class="shade-cell-hex" style="color:${fg}">${cellHex.toUpperCase()}</div>
+      <div class="shade-cell-val" style="color:${fg}">${varVal}</div>
+    `;
+    cell.addEventListener('click',e=>{
+      if(e.target.classList.contains('shade-cell-add')){
+        const nl=+e.target.dataset.l,nc=+e.target.dataset.c,nh=+e.target.dataset.h;
+        state.palette.push({l:nl,c:nc,h:nh,locked:false,id:mkId()});
+        renderPalette(); toast('Added shade to palette'); return;
+      }
+      loadInPicker(l,c,h); setActiveTab('picker');
+      if(window.innerWidth<=768)openLeftPanel();
+      toast(`Loaded ${cellHex.toUpperCase()} in picker`);
+    });
+    strip.appendChild(cell);
+  }
+  row.appendChild(strip); container.appendChild(row);
+}
+
+function isApproxSource(src,l,c,h,axis){
+  if(axis==='L')return Math.abs(l-src.l)<2;
+  if(axis==='C')return Math.abs(c-src.c)<0.015;
+  if(axis==='H')return Math.abs(normH(h-src.h))<5||Math.abs(normH(h-src.h)-360)<5;
+  return false;
+}
+
+// ═══════════════════════════════════════════════════
+//  EXPORT
+// ═══════════════════════════════════════════════════
+function exportCSS(){const v=state.palette.map((c,i)=>`  --color-${i+1}: ${oklchStr(c.l,c.c,c.h)}; /* ${oklchToHex(c.l,c.c,c.h).toUpperCase()} */`).join('\n');copyText(`:root {\n${v}\n}`);toast('CSS variables copied!');}
+function exportJSON(){const d=state.palette.map((c,i)=>({id:i+1,hex:oklchToHex(c.l,c.c,c.h).toUpperCase(),oklch:{l:+c.l.toFixed(2),c:+c.c.toFixed(4),h:+c.h.toFixed(2)},css:oklchStr(c.l,c.c,c.h)}));copyText(JSON.stringify(d,null,2));toast('JSON copied!');}
+function exportHex(){copyText(state.palette.map(c=>oklchToHex(c.l,c.c,c.h).toUpperCase()).join(', '));toast('HEX values copied!');}
+
+// ═══════════════════════════════════════════════════
+//  SAVE MODAL
+// ═══════════════════════════════════════════════════
+document.getElementById('saveBtn').addEventListener('click',()=>{
+  document.getElementById('themeNameInput').value='';
+  document.getElementById('saveModal').classList.add('open');
+  setTimeout(()=>document.getElementById('themeNameInput').focus(),100);
+});
+function closeModal(){document.getElementById('saveModal').classList.remove('open');}
+function confirmSave(){
+  const name=document.getElementById('themeNameInput').value.trim()||`Palette ${state.savedThemes.length+1}`;
+  state.savedThemes.unshift({name,harmony:state.harmony,colors:state.palette.map(c=>({l:c.l,c:c.c,h:c.h})),savedAt:Date.now()});
+  saveThemesData();renderSavedThemes();closeModal();toast(`"${name}" saved!`);
+}
+document.getElementById('themeNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')confirmSave();if(e.key==='Escape')closeModal();});
+document.getElementById('saveModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+// ═══════════════════════════════════════════════════
+//  HARMONY + GENERATE
+// ═══════════════════════════════════════════════════
+document.getElementById('harmonyBtns').addEventListener('click',e=>{
+  const btn=e.target.closest('.harmony-btn'); if(!btn)return;
+  document.querySelectorAll('.harmony-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); state.harmony=btn.dataset.harmony; generate(false);
+});
+document.getElementById('genBtn').addEventListener('click',()=>generate(true));
+document.getElementById('addToFavBtn').addEventListener('click',()=>addFavorite(state.pickerL,state.pickerC,state.pickerH));
+
+// ═══════════════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════════════
+function setActiveTab(name){
+  document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  document.getElementById('tabPicker').style.display=name==='picker'?'block':'none';
+  document.getElementById('tabFavorites').style.display=name==='favorites'?'flex':'none';
+}
+document.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click',()=>setActiveTab(t.dataset.tab)));
+document.querySelectorAll('[data-tab-right]').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    state.rightTab=tab.dataset.tabRight;
+    document.querySelectorAll('[data-tab-right]').forEach(t=>t.classList.toggle('active',t.dataset.tabRight===state.rightTab));
+    document.getElementById('tabThemes').style.display=state.rightTab==='themes'?'flex':'none';
+    document.getElementById('tabPreview').style.display=state.rightTab==='preview'?'block':'none';
+    if(state.rightTab==='preview')renderPreview();
+  });
+});
+
+// ═══════════════════════════════════════════════════
+//  MOBILE
+// ═══════════════════════════════════════════════════
+function openLeftPanel(){document.getElementById('leftPanel').classList.add('open');}
+document.getElementById('mobileFab').addEventListener('click',()=>document.getElementById('leftPanel').classList.toggle('open'));
+document.getElementById('paletteStrip').addEventListener('click',()=>{if(window.innerWidth<=768)document.getElementById('leftPanel').classList.remove('open');});
+
+// ═══════════════════════════════════════════════════
+//  KEYBOARD
+// ═══════════════════════════════════════════════════
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key===' '){e.preventDefault();generate(true);}
+  if(e.key==='r'||e.key==='R'){state.harmony='random';document.querySelectorAll('.harmony-btn').forEach(b=>b.classList.toggle('active',b.dataset.harmony==='random'));generate(false);}
+  if(e.key==='Escape'){closeShadesPanel();closeModal();}
+});
+
+// ═══════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════
+function copyText(t){navigator.clipboard?.writeText(t).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();});}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
+state.pickerH=Math.random()*360;
+state.pickerL=55+Math.random()*20;
+state.pickerC=0.12+Math.random()*0.18;
+updatePicker();
+generate(false);
+renderFavorites();
+renderSavedThemes();
+
+// Start resize observer on actual container
+resizeObs.disconnect();
+resizeObs.observe(document.getElementById('paletteContainer'));
+
+if(!localStorage.getItem('chromata_v3_visited')){
+  setTimeout(()=>toast('Hover a color → ◈ for OKLCH shades · drag to rearrange'),1600);
+  localStorage.setItem('chromata_v3_visited','1');
+}
+</script>
+</body>
+</html>
